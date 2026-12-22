@@ -22,6 +22,15 @@ protimer_state_t protimer_state_machine(protimer_t *mobj , event_t *e){
 }
 
 protimer_state_t protimer_state_handler_IDLE(protimer_t *mobj , event_t *e){
+    std::cout<<"IDLE STATE HANDLER\n";
+
+    switch(e->sig){
+        case ENTRY:
+            break;
+        case EXIT:
+            break;
+    }
+
     return IDLE;
 }
 
