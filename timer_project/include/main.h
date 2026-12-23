@@ -1,7 +1,10 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#define SOME_VALUE 131
+#define BTN_PAD_INC_TIME 1
+#define BTN_PAD_DEC_TIME 2
+#define BTN_PAD_ABRT 3
+#define BTN_PAD_SP 4
 
 #include <cstdint>
 
@@ -19,10 +22,16 @@ typedef enum{
 }protimer_signal_t;
 
 typedef enum{
+    EVENT_HANDLED,
+    EVENT_IGNORED,
+    EVENT_TRANSITION
+}event_status_t;
+
+typedef enum{
 
     IDLE,
     TIME_SET,
-    COUNTDOWN,
+    COUNT_DOWN,
     PAUSE,
     STAT
 
@@ -50,5 +59,6 @@ typedef struct{
     uint8_t ss;
 }protimer_tick_event_t;
 
+void protimer_event_dispatcher(protimer_t *const mobj , event_t *const e);
 
 #endif
